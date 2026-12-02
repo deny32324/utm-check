@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utm-check"
+dynamic = ["version"]
+description = "Audit UTM-tagged URLs for analytics hygiene (GA4-friendly)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "deny32324" }]
+keywords = ["utm", "analytics", "ga4", "marketing", "url", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://github.com/deny32324/utm-check"
+
+[project.scripts]
+utm-check = "utm_check.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "utm_check.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
